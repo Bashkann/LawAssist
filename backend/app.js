@@ -11,6 +11,7 @@ const adminRoutes       = require('./src/modules/admin/admin.routes');
 const errorHandler = require('./src/middlewares/errorHandler');
 
 const app = express();
+app.use((req, res) => res.status(503).json({ success: false, message: 'Bakımdayız' }));
 
 // --- Middleware ---
 app.use(cors({
